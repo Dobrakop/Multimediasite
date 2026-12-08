@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <title>Мультимедіа в HTML5</title>
+    <link rel="stylesheet" href="style.css?v=2">
+</head>
+
+<body>
+
+    <!-- Шапка з фоновим відео -->
+    <header class="hero" id="top">
+
+        <video
+            class="background-video"
+            id="backgroundVideo"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="auto"
+        >
+            <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+            Ваш браузер не підтримує відео.
+        </video>
+
+        <div class="hero-overlay"></div>
+
+        <div class="hero-content">
+            <p class="top-label">ПРАКТИЧНА РОБОТА · HTML5</p>
+            <h1>Мультимедіа в HTML5</h1>
+            <p>Відео, звук, графіка та інтерактивні елементи на вебсторінці</p>
+            <a href="#content" class="hero-button">Переглянути роботу ↓</a>
+        </div>
+
+    </header>
+
+    <!-- Головне меню -->
+    <nav class="navigation">
+        <a href="#video">Відео</a>
+        <a href="#audio">Аудіо</a>
+        <a href="#map">Карта</a>
+        <a href="#image-map">Зображення</a>
+        <a href="#canvas">Canvas</a>
+        <a href="#svg">SVG</a>
+    </nav>
+
+    <main class="container" id="content">
+
+        <!-- Вступ -->
+        <div class="intro">
+            <span class="intro-number">01</span>
+
+            <div>
+                <h2>Мультимедійні можливості HTML5</h2>
+                <p>
+                    HTML5 дозволяє додавати на сайти відео, аудіо,
+                    карти та графічні елементи без використання
+                    додаткових програм.
+                </p>
+            </div>
+        </div>
+
+        <!-- ВІДЕО -->
+        <section class="section" id="video">
+
+            <div class="section-heading">
+                <span>01 / VIDEO</span>
+                <h2>Вставка відео</h2>
+                <p>Приклади використання тегів video та iframe.</p>
+            </div>
+
+            <div class="media-grid">
+
+                <article class="media-card">
+                    <h3>Відео за допомогою video</h3>
+
+                    <p>
+                        За допомогою тегу video можна вставити
+                        відеофайл безпосередньо на сторінку.
+                    </p>
+
+                    <video class="video-player" controls playsinline>
+                        <source src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" type="video/mp4">
+                        Ваш браузер не підтримує відео.
+                    </video>
+
+                    <span class="code-label">HTML5 VIDEO</span>
+                </article>
+
+                <article class="media-card">
+                    <h3>Відео за допомогою iframe</h3>
+
+                    <p>
+                        Тег iframe дозволяє вставляти відео
+                        з інших сайтів, наприклад YouTube.
+                    </p>
+
+                    <div class="video-frame">
+                        <iframe
+                            src="https://www.youtube-nocookie.com/embed/ysz5S6PUM-U?autoplay=1&mute=1&playsinline=1&rel=0"
+                            title="Приклад відео YouTube"
+                            allow="autoplay; encrypted-media; picture-in-picture; fullscreen"
+                            referrerpolicy="strict-origin-when-cross-origin"
+                            allowfullscreen>
+                        </iframe>
+                    </div>
+
+                    <span class="code-label">IFRAME VIDEO</span>
+                    <p class="small-note">
+                        YouTube запускається автоматично без звуку.
+                    </p>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- АУДІО -->
+        <section class="section" id="audio">
+
+            <div class="section-heading">
+                <span>02 / AUDIO</span>
+                <h2>Вставка звуку</h2>
+                <p>Відтворення аудіофайлів за допомогою тегу audio.</p>
+            </div>
+
+            <div class="audio-box">
+
+                <div class="audio-icon">♫</div>
+
+                <div class="audio-info">
+                    <h3>Приклад аудіозапису</h3>
+
+                    <p>
+                        Натисни кнопку відтворення, щоб прослухати звук.
+                    </p>
+
+                    <audio controls>
+                        <source src="https://www.w3schools.com/html/horse.mp3" type="audio/mpeg">
+                        Ваш браузер не підтримує аудіо.
+                    </audio>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- КАРТА -->
+        <section class="section" id="map">
+
+            <div class="section-heading">
+                <span>03 / MAP</span>
+                <h2>Вставка карти</h2>
+                <p>Карта міста Києва за допомогою iframe.</p>
+            </div>
+
+            <div class="map-card">
+                <iframe
+                    src="https://www.google.com/maps?q=Kyiv%2C%20Ukraine&output=embed"
+                    title="Карта Києва"
+                    loading="lazy"
+                    allowfullscreen>
+                </iframe>
+            </div>
+
+            <p class="description">
+                За допомогою iframe можна додавати на сторінку
+                карти Google Maps та інші зовнішні матеріали.
+            </p>
+
+        </section>
+
+        <!-- ЗОБРАЖЕННЯ З ПОСИЛАННЯМИ -->
+        <section class="section" id="image-map">
+
+            <div class="section-heading">
+                <span>04 / IMAGE MAP</span>
+                <h2>Посилання з різних частин зображення</h2>
+                <p>Використання тегів map та area.</p>
+            </div>
+
+            <div class="image-map-card">
+
+                <div class="image-map-info">
+                    <h3>Натисни на предмети на зображенні</h3>
+
+                    <p>
+                        На зображенні є три активні області.
+                        Кожна з них веде до відповідного
+                        розділу цього сайту.
+                    </p>
+
+                    <ul>
+                        <li>Ноутбук — перехід до відео</li>
+                        <li>Телефон — перехід до аудіо</li>
+                        <li>Чашка — перехід до Canvas</li>
+                    </ul>
+
+                    <p class="small-note">
+                        Наведи курсор на предмет і натисни на нього.
+                    </p>
+                </div>
+
+                <div class="image-map-picture">
+
+                    <img
+                        id="workplaceImage"
+                        src="https://www.w3schools.com/html/workplace.jpg"
+                        alt="Робоче місце з ноутбуком, телефоном та чашкою"
+                        usemap="#workmap">
+
+                    <map name="workmap">
+
+                        <area
+                            shape="rect"
+                            coords="34,44,270,350"
+                            data-original-coords="34,44,270,350"
+                            href="#video"
+                            alt="Ноутбук"
+                            title="Перейти до відео">
+
+                        <area
+                            shape="rect"
+                            coords="290,172,333,250"
+                            data-original-coords="290,172,333,250"
+                            href="#audio"
+                            alt="Телефон"
+                            title="Перейти до аудіо">
+
+                        <area
+                            shape="circle"
+                            coords="337,300,44"
+                            data-original-coords="337,300,44"
+                            href="#canvas"
+                            alt="Чашка"
+                            title="Перейти до Canvas">
+
+                    </map>
+
+                </div>
+            </div>
+
+        </section>
+
+        <!-- CANVAS -->
+        <section class="section" id="canvas">
+
+            <div class="section-heading">
+                <span>05 / CANVAS</span>
+                <h2>Малювання за допомогою Canvas</h2>
+                <p>Створення графіки за допомогою JavaScript.</p>
+            </div>
+
+            <div class="canvas-card">
+
+                <div class="canvas-info">
+                    <h3>Малюнок на Canvas</h3>
+
+                    <p>
+                        Canvas — це область, у якій можна малювати
+                        фігури за допомогою JavaScript.
+                        Натисни кнопку, щоб створити малюнок.
+                    </p>
+
+                    <button onclick="drawPicture()" class="action-button">
+                        Намалювати фігури
+                    </button>
+
+                    <button onclick="clearCanvas()" class="clear-button">
+                        Очистити
+                    </button>
+                </div>
+
+                <canvas id="myCanvas" width="600" height="280">
+                    Ваш браузер не підтримує Canvas.
+                </canvas>
+
+            </div>
+
+        </section>
+
+        <!-- SVG -->
+        <section class="section" id="svg">
+
+            <div class="section-heading">
+                <span>06 / SVG</span>
+                <h2>Векторна графіка SVG</h2>
+                <p>Створення графічних елементів без додаткових зображень.</p>
+            </div>
+
+            <div class="svg-card">
+
+                <div class="svg-example">
+
+                    <svg width="100%" height="230" viewBox="0 0 500 230"
+                         xmlns="http://www.w3.org/2000/svg">
+
+                        <rect x="30" y="25" width="440" height="180"
+                              rx="20" fill="#e6f0ff"/>
+
+                        <circle cx="130" cy="110" r="55"
+                                fill="#4b8fd1"/>
+
+                        <rect x="220" y="65" width="90" height="90"
+                              rx="12" fill="#8264c7"/>
+
+                        <polygon points="385,55 445,165 325,165"
+                                 fill="#e7a34b"/>
+
+                        <text x="130" y="185" text-anchor="middle"
+                              font-size="13" fill="#315d89">Коло</text>
+
+                        <text x="265" y="185" text-anchor="middle"
+                              font-size="13" fill="#315d89">Квадрат</text>
+
+                        <text x="385" y="185" text-anchor="middle"
+                              font-size="13" fill="#315d89">Трикутник</text>
+
+                    </svg>
+
+                </div>
+
+                <p>
+                    SVG дозволяє створювати кола, прямокутники,
+                    лінії та інші фігури. Така графіка добре
+                    масштабується без втрати якості.
+                </p>
+
+            </div>
+
+        </section>
+
+        <!-- ВИСНОВОК -->
+        <section class="conclusion">
+
+            <div class="conclusion-icon">✓</div>
+
+            <div>
+                <h2>Висновок</h2>
+
+                <p>
+                    Під час виконання роботи я ознайомився з
+                    мультимедійними можливостями HTML5.
+                    Навчився вставляти відео, аудіо та карти,
+                    створювати активні області на зображеннях,
+                    а також працювати з Canvas, JavaScript і SVG.
+                </p>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Підвал -->
+    <footer class="footer">
+
+        <h3>Мультимедіа в HTML5</h3>
+
+        <p>Навчальна робота з основ вебдизайну</p>
+
+        <p class="author">Виконав: Малостенко Костянтин</p>
+
+        <p class="copyright">© 2026 · Усі права захищені</p>
+
+    </footer>
+
+    <a href="#top" class="back-top">↑ На самий верх</a>
+
+
+    <script>
+
+        // Примусовий запуск фонового відео без звуку
+        const backgroundVideo = document.getElementById("backgroundVideo");
+
+        backgroundVideo.muted = true;
+
+        function startBackgroundVideo() {
+            backgroundVideo.play().catch(function(error) {
+                console.log("Автозапуск фонового відео заблоковано браузером:", error);
+            });
+        }
+
+        if (backgroundVideo.readyState >= 2) {
+            startBackgroundVideo();
+        } else {
+            backgroundVideo.addEventListener("canplay", startBackgroundVideo, { once: true });
+        }
+
+
+        // Малювання на Canvas
+        function drawPicture() {
+
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            ctx.fillStyle = "#edf4fc";
+            ctx.fillRect(0, 0, 600, 280);
+
+            // Синє коло
+            ctx.beginPath();
+            ctx.arc(120, 130, 55, 0, Math.PI * 2);
+            ctx.fillStyle = "#438bd0";
+            ctx.fill();
+
+            // Фіолетовий квадрат
+            ctx.fillStyle = "#8966c5";
+            ctx.fillRect(240, 75, 100, 100);
+
+            // Помаранчевий трикутник
+            ctx.beginPath();
+            ctx.moveTo(470, 65);
+            ctx.lineTo(525, 175);
+            ctx.lineTo(415, 175);
+            ctx.closePath();
+            ctx.fillStyle = "#efa64c";
+            ctx.fill();
+
+            // Написи
+            ctx.fillStyle = "#263b55";
+            ctx.font = "18px Arial";
+            ctx.textAlign = "center";
+
+            ctx.fillText("Коло", 120, 220);
+            ctx.fillText("Квадрат", 290, 220);
+            ctx.fillText("Трикутник", 470, 220);
+        }
+
+
+        // Очищення Canvas
+        function clearCanvas() {
+
+            let canvas = document.getElementById("myCanvas");
+            let ctx = canvas.getContext("2d");
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+
+        // Масштабування активних областей зображення
+        function resizeImageMap() {
+
+            let image = document.getElementById("workplaceImage");
+
+            if (!image.complete || !image.naturalWidth) {
+                return;
+            }
+
+            let scaleX = image.clientWidth / image.naturalWidth;
+            let scaleY = image.clientHeight / image.naturalHeight;
+
+            let areas = document.querySelectorAll('map[name="workmap"] area');
+
+            areas.forEach(function(area) {
+
+                let original = area.dataset.originalCoords.split(",").map(Number);
+
+                let newCoords = original.map(function(value, index) {
+
+                    if (area.shape === "circle" && index === 2) {
+                        return Math.round(value * scaleX);
+                    }
+
+                    return Math.round(
+                        value * (index % 2 === 0 ? scaleX : scaleY)
+                    );
+                });
+
+                area.coords = newCoords.join(",");
+            });
+        }
+
+
+        let workplaceImage = document.getElementById("workplaceImage");
+
+        workplaceImage.addEventListener("load", resizeImageMap);
+        window.addEventListener("resize", resizeImageMap);
+
+        if (workplaceImage.complete) {
+            resizeImageMap();
+        }
+
+        // Малюнок одразу після завантаження сторінки
+        drawPicture();
+
+    </script>
+
+</body>
+</html>
